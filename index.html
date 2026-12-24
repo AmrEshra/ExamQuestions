@@ -61,7 +61,6 @@ h2{font-size:clamp(23px,4.6vw,32px);line-height:1.3;margin:0 0 8px;text-wrap:bal
 .btn{border:3px solid var(--c);background:var(--c);color:#fff;font-weight:700;border-radius:12px;padding:10px 26px;min-height:54px}
 .btn.alt{background:#fff;color:var(--c)}
 .start{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
-#name{display:block;width:100%;max-width:420px;border:3px solid #b9c0d6;border-radius:12px;padding:10px 14px;margin-top:6px;background:#fff}
 .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:10px}
 .parts button{border:0;border-radius:12px;background:var(--c);color:#fff;font-weight:700;text-align:left;padding:12px 16px}
 .parts small{display:block;font-weight:400;font-size:16px}
@@ -75,7 +74,7 @@ h2{font-size:clamp(23px,4.6vw,32px);line-height:1.3;margin:0 0 8px;text-wrap:bal
 .home{flex:none;width:46px;height:46px;border-radius:12px;border:0;background:#ffffff2e;color:#fff;display:grid;place-items:center}
 .top .row{align-items:center;min-height:46px}
 #where{flex:1}#score{white-space:nowrap}
-.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .subs button{border:0;border-radius:20px;background:var(--c);color:#fff;text-align:left;padding:20px;display:flex;flex-direction:column;gap:4px;font-size:30px;font-weight:800;line-height:1.2}
 .subs svg{height:120px;width:100%;margin-bottom:10px}
 .subs small{font-size:17px;font-weight:600}
@@ -296,7 +295,6 @@ const put=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}};
 let sub=null,S=null,ST={};                       // S.i=-1 subject start, S.r[k]={ok,...}
 for(const key in SUBJECTS){const u=SUBJECTS[key],o=load(u.store);u.ALL=range(1,Object.keys(u.Q).length);
   ST[key]=o&&o.r&&Array.isArray(o.list)&&o.list.length&&o.list.every(k=>u.Q[k])?o:{list:u.ALL,i:-1,r:{}}}
-let NAME=load("revision-name")||ST.science.name||"";
 const doneIn=(st,list)=>list.filter(k=>st.r[k]&&st.r[k].done).length;
 function open_(key){sub=key;put("revision-subject",key);
   if(key){const u=SUBJECTS[key];({Q,PARTS,WHY,ALL}=u);S=ST[key]}else S=null}
@@ -350,8 +348,7 @@ function draw(move){
 function tell(ok,head,text){$("bot").className="bot "+(ok?"ok":"no");$("fb").innerHTML=`<strong>${ok?"✓":"✗"} ${head}</strong> ${text}`}
 function home(s){
   $("where").textContent="Class 3";
-  s.innerHTML=`<h1>Final Revision – Term 1</h1><label><b>What is your name?</b><input id="name" autocomplete="off" value="${esc(NAME)}"></label>
-  <div class="subs">${Object.entries(SUBJECTS).map(([key,u])=>{const c=doneIn(ST[key],u.ALL);
+  s.innerHTML=`<div class="subs">${Object.entries(SUBJECTS).map(([key,u])=>{const c=doneIn(ST[key],u.ALL);
     return `<button style="--c:${u.color}" data-sub="${key}">${u.art}${u.name}<small>${c?`${c} of ${u.ALL.length} done`:`${u.ALL.length} questions`}</small></button>`}).join("")}</div>`;
 }
 function start(s){
@@ -362,9 +359,9 @@ function start(s){
   <b>Or choose one part</b><div class="parts">${PARTS.map(p=>{const l=range(p[2],p[3]),x=doneIn(S,l);return `<button style="--c:${p[4]}" data-go="${p[0]}">${p[0]}. ${p[1]}<small>${x===l.length?"All done ✓":x?`${x} of ${l.length} done`:`${l.length} questions`}</small></button>`}).join("")}</div>`;
 }
 function end(s){
-  const c=correct(),t=S.list.length,m=S.list.filter(k=>!(S.r[k]&&S.r[k].ok)),nm=esc(NAME.trim());
+  const c=correct(),t=S.list.length,m=S.list.filter(k=>!(S.r[k]&&S.r[k].ok));
   $("where").textContent=`${SUBJECTS[sub].name} · Finished`;
-  s.innerHTML=`<h1>${m.length?"Good work":"All correct! Great job"}${nm?", "+nm:""}!</h1><div class="big">${c} / ${t}</div>
+  s.innerHTML=`<h1>${m.length?"Good work":"All correct! Great job"}!</h1><div class="big">${c} / ${t}</div>
   <div class="start">${m.length?`<button class="btn" data-go="miss">Practice the ${m.length} I missed</button>`:""}<button class="btn alt" data-go="parts">Back to ${SUBJECTS[sub].name}</button></div>
   ${m.length?`<b>Look at these again</b><ul class="miss">${m.map(k=>`<li>${Q[k].no||k}. ${Q[k].k==="fill"?Q[k].s.replace("_","_____"):Q[k].s}<br><b>${answer(k)}</b></li>`).join("")}</ul>`:""}`;
 }
@@ -374,8 +371,7 @@ function finish(k,r){S.r[k]=Object.assign(r,{done:1});save();draw();$("next").fo
 // go to the first unfinished question of a list; the other answers stay saved
 function begin(list,fresh){if(fresh)list.forEach(k=>delete S.r[k]);const j=list.findIndex(k=>!finished(k));S.list=list;S.i=j<0?list.length:j;save();draw(1)}
 $("slide").addEventListener("input",e=>{
-  if(e.target.id==="name"){NAME=e.target.value;put("revision-name",NAME)}
-  else if(e.target.classList.contains("num")){S.r[S.list[S.i]]={v:[...document.querySelectorAll(".num")].map(x=>x.value)};save()}});
+  if(e.target.classList.contains("num")){S.r[S.list[S.i]]={v:[...document.querySelectorAll(".num")].map(x=>x.value)};save()}});
 $("slide").addEventListener("submit",e=>{e.preventDefault();
   const k=S.list[S.i],v=[...document.querySelectorAll(".num")].map(x=>x.value),gap=v.findIndex(x=>!clean(x));
   if(gap>=0){$("fb").textContent="Write a number in every box first.";document.querySelectorAll(".num")[gap].focus();return}
