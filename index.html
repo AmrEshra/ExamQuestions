@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Final Revision – Term 1</title>
+<style>
+:root{color-scheme:light;--ink:#1d2540;--soft:#59617c;--ok:#197a43;--okbg:#dff3e6;--no:#b3261e;--nobg:#fde5e2;--c:#1a237e}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#eef1f9;color:var(--ink);font:20px/1.45 "Avenir Next",Nunito,"Trebuchet MS",Verdana,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid #f2a900;outline-offset:2px}
+[hidden]{display:none!important}
+.in{width:100%;max-width:800px;margin:0 auto;padding:0 18px}
+.top{background:var(--c);color:#fff;padding:12px 0 14px}
+.row{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:5px;background:#ffffff45;margin-top:8px;overflow:hidden}
+.track div{height:100%;background:#fff;border-radius:5px;transition:width .3s}
+main{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0;display:flex}
+#slide{margin:auto;padding-top:22px;padding-bottom:22px}
+.go{animation:go .25s ease-out}
+@keyframes go{from{opacity:0;transform:translateX(40px)}}
+h1{font-size:clamp(30px,6.5vw,46px);line-height:1.12;margin:0 0 12px;color:#1a237e;text-wrap:balance}
+h2{font-size:clamp(23px,4.6vw,32px);line-height:1.3;margin:0 0 8px;text-wrap:balance}
+.how{color:var(--soft);margin:0 0 18px;font-size:18px}
+.blank{display:inline-block;min-width:4.5em;border-bottom:4px solid var(--c);text-align:center;color:var(--c);line-height:1.15}
+.opts{display:grid;gap:12px;margin-top:18px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.words{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+.o{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:3px solid #b9c0d6;border-radius:14px;padding:12px 18px;min-height:60px;font-weight:600}
+.two .o,.words .o{justify-content:center;font-weight:700}
+.two .o{min-height:96px;font-size:26px}
+.o>b{color:var(--c)}
+.o span{flex:1}
+.o:hover:not(:disabled){border-color:var(--c)}
+.o:disabled{cursor:default;color:var(--ink);opacity:.55}
+.o.good,.o.bad{opacity:1}
+.o.good{background:var(--okbg);border-color:var(--ok)}
+.o.bad{background:var(--nobg);border-color:var(--no)}
+.o em{font-style:normal;font-weight:800}
+.good em{color:var(--ok)}.bad em{color:var(--no)}
+.step{flex:none;width:38px;height:38px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;color:var(--c)}
+.good .step{background:var(--ok);border-color:var(--ok);color:#fff}
+.lines{display:grid;gap:10px;margin-top:18px}
+.lines label{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #d5daea;border-radius:14px;padding:8px 16px;font-weight:600}
+.lines label>span:first-child{flex:1}
+.num{width:78px;text-align:center;font-weight:700;font-size:22px;border:3px solid #b9c0d6;border-radius:10px;padding:5px;background:#fff}
+.lines .good{border-color:var(--ok);background:var(--okbg)}
+.lines .bad{border-color:var(--no);background:var(--nobg)}
+.fix{color:var(--no);font-weight:800}
+.bot{background:#fff;border-top:1px solid #d5daea;padding:12px 0 max(14px,env(safe-area-inset-bottom))}
+.bot.ok{background:var(--okbg)}.bot.no{background:var(--nobg)}
+#fb{margin:0 0 10px}
+#fb:empty{display:none}
+#fb strong{font-size:22px}
+.ok #fb strong{color:var(--ok)}.no #fb strong{color:var(--no)}
+.nav{display:flex;gap:12px;justify-content:space-between}
+.btn{border:3px solid var(--c);background:var(--c);color:#fff;font-weight:700;border-radius:12px;padding:10px 26px;min-height:54px}
+.btn.alt{background:#fff;color:var(--c)}
+.start{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+#name{display:block;width:100%;max-width:420px;border:3px solid #b9c0d6;border-radius:12px;padding:10px 14px;margin-top:6px;background:#fff}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:10px}
+.parts button{border:0;border-radius:12px;background:var(--c);color:#fff;font-weight:700;text-align:left;padding:12px 16px}
+.parts small{display:block;font-weight:400;font-size:16px}
+.big{font-size:clamp(54px,14vw,88px);font-weight:800;line-height:1;color:#1a237e;margin:6px 0 14px}
+.miss{padding:0;margin:14px 0 0;list-style:none;display:grid;gap:8px}
+.miss li{background:#fff;border-left:6px solid var(--no);border-radius:8px;padding:9px 14px;font-size:18px}
+.miss b{color:var(--ok)}
+@media(max-width:560px){body{font-size:18px}.o{padding:9px 14px;min-height:52px}.opts{gap:9px}.opts.words{grid-template-columns:1fr 1fr}.btn{padding:8px 20px}}
+@media(max-height:620px){.two .o{min-height:64px}#slide{padding-top:12px;padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.go{animation:none}.track div{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="row"><span id="where"></span><span id="score"></span></div><div class="track"><div id="fill"></div></div></div></header>
+<main><div class="in" id="slide"></div></main>
+<footer class="bot" id="bot"><div class="in"><p id="fb" role="status"></p><div class="nav"><button class="btn alt" id="back">Back</button><button class="btn" id="next">Next</button></div></div></footer>
+<script>
+// ---------- Questions and answers (edit here) ----------
+const TF=[["Position is the exact place where an object is.",1],["If you turn around in the same spot, your position changes.",0],["If you turn around in the same spot, your direction changes.",1],["Speed is how far something travels.",0],["Motion is any time an object's position changes.",1],["The man and his dog crossing the street move at a constant speed.",1],["To predict means to tell what will happen in the future.",1],["The motion of a wasp is easy to predict.",0],["A figure skater spins faster when she pulls her arms in close.",1],["We can easily see the vibrations of a TV speaker.",0],["If the wind stops, a wind chime will swing faster.",0],["A seesaw moves up and down.",1],["To migrate means to move to another place when the seasons change.",1],["Bats hibernate in summer when there is a lot of food.",0],["Plants can move to a new place when their land floods.",0],["Bison grow thick fur to keep warm in winter.",1],["Fir and pine trees lose their leaves when it gets colder.",0],["A wildfire is a fast change in the environment.",1],["Most living things become fossils when they die.",0],["A footprint can become a trace fossil.",1],["Dinosaurs are extinct. They no longer live on Earth.",1],["A fossil mold forms when minerals fill a space and harden.",0],["Amber is tree resin that hardened over time.",1],["Fossils most often form on top of dry, rocky hills.",0]];
+const MC=[["Which word tells the way an object faces?","Position","Direction","Distance","b"],["A car travels 18 m in 3 s. What is its speed?","6 m/s","15 m/s","21 m/s","a"],["Ball A goes 10 m in 2 s. Ball B goes 30 m in 10 s. Which ball has the greater speed?","Ball A","Ball B","They have the same speed.","a"],["You ride in a car next to your friend. Compared to your friend, you are…","moving forward","not moving","moving backward","b"],["Which one is a distance?","20 kilometers","North","Behind","a"],["Two families leave at 12:00 PM. The red car arrives at 1:30 PM and the blue car at 1:45 PM. Which car had the greater speed?","The blue car","The red car","They had the same speed.","b"],["Which object moves back and forth?","A swing","A wasp","A ball rolling in a straight line","a"],["A strong wind blows on a wind chime. How will the chime move?","Slowly","Quickly","It will not move.","b"],["Which animal's motion is easier to predict?","A fly","A wasp","A dog","c"],["A ball is dropped from a second floor window. How will it bounce?","Higher than when it is dropped from your hand","Lower than when it is dropped from your hand","It will not bounce at all.","a"],["What does hibernate mean?","To stay in a state of rest during winter","To move to a warmer place","To grow new fur","a"],["What do the roots of a caladium store while it is dormant?","Seeds and flowers","Food and water","Sand and rocks","b"],["Why are there fewer caribou in Denali now?","More mosquitoes feed on their blood and cause stress.","There are more warblers.","The glaciers are getting bigger.","a"],["Why do some butterflies migrate before winter?","To find food in a warmer place","To grow new wings","To hibernate in a cave","a"],["Which change is caused by another organism (not humans)?","People build a highway.","Beavers cut down trees to build dams.","More rain falls.","b"],["A forest is cut down to build new homes. What will a deer most likely do?","Become dormant","Move to a similar environment with resources","Lose its leaves","b"],["What can dung fossils tell scientists?","What color the animal was","What some animals ate","How loud the animal was","b"],["Where is a fossil most likely to form?","At the bottom of a lake","On top of a dry, rocky hill","On a tree branch","a"],["Scientists find a fish fossil on top of a mountain. What can they conclude?","Fish can climb mountains.","The place was once covered with water.","Fish lived on land long ago.","b"],["Which one is a trace fossil?","A dinosaur footprint","A shark tooth","A fish bone","a"],["Why did frozen mammoths keep their soft body parts?","They were trapped in amber.","They were frozen, so the soft parts did not decay.","They were covered with tar.","b"],["Two plants died at the same time. Which one is more likely to become a fossil?","The plant near a river","The plant on a grassy hill","Both will become fossils.","a"]];
+const MATCH=[["Position","d"],["Direction","a"],["Speed","e"],["Vibrate","c"],["Molt","f"],["Evidence","b"]];
+const MEAN=["The way an object faces","Information that shows something is true","To move back and forth very quickly","The exact place where an object is","A measure of how slow or fast something moves","To shed and then regrow the body covering"];
+const BANK=["position","distance","speed","predict","pattern","migrate","dormant","extinct","trace","cast"];
+const FILL=[["The exact place where an object is, is its _.","position"],["_ is how far something travels.","distance"],["_ = distance ÷ time.","speed"],["When you _, you tell what will happen in the future.","predict"],["A way of moving that repeats again and again is a _ of motion.","pattern"],["Some butterflies _ to a warmer place before winter.","migrate"],["Caladiums become _ during the dry season.","dormant"],["Dinosaurs are _. They no longer live on Earth.","extinct"],["A footprint, burrow, or nest can become a _ fossil.","trace"],["When minerals fill the mold and harden, a _ fossil forms.","cast"]];
+const ORDER={65:["Number the steps from 1 to 5 to show how a fish fossil forms.",[["Minerals fill the mold and harden. A cast fossil forms.",4],["A fish dies and sinks to the ocean floor.",1],["After millions of years, the ocean and the land change.",5],["Water dissolves the remains of the fish. A mold forms.",3],["Mud and sand quickly cover the fish's body.",2]]],66:["Number the steps from 1 to 4 to show how a camellia loses its leaves.",[["The leaves fall from the plant.",3],["It gets colder. The plant stops making the substance it needs to make food.",1],["The leaves grow back in spring.",4],["The leaves change color.",2]]]};
+// Short review shown after each answer, by question number
+const WHY={1:"Position is where something is.",2:"You are still in the same place. Only your direction changes.",3:"You face a new way, but you stay in the same place.",4:"Distance is how far. Speed is how fast or slow.",5:"When something moves, its position changes.",6:"Constant speed means the speed stays the same.",7:"When you predict, you say what you think will happen next.",8:"A wasp changes direction often, so it is hard to predict.",9:"Arms in close makes her spin faster. Arms out makes her spin slower.",10:"The vibrations are too small and fast to see easily.",11:"With no wind to push it, the chime slows down and stops.",12:"Up and down again and again is a pattern of motion.",13:"Some birds and butterflies migrate.",14:"Bats hibernate in winter, when there is little food.",15:"Plants have roots. They cannot move away.",16:"Thick fur helps keep their body heat in.",17:"Fir and pine trees stay green in winter.",18:"A wildfire can change a forest very quickly.",19:"Fossils are rare. Most living things decay or are eaten.",20:"Trace fossils show what an animal did.",21:"Extinct means there are none left alive.",22:"That is a cast. A mold is the empty space.",23:"Insects can be trapped inside amber.",24:"Fossils often form where mud and sand cover things quickly, such as under water.",
+25:"Position is where it is. Direction is the way it faces.",26:"18 ÷ 3 = 6, so the speed is 6 m/s.",27:"Ball A: 10 ÷ 2 = 5 m/s. Ball B: 30 ÷ 10 = 3 m/s.",28:"You both move together, so your friend stays next to you.",29:"A distance tells how far, with a number and a unit.",30:"The red car took less time for the same trip.",31:"A swing goes back and forth in a pattern.",32:"A stronger wind pushes the chime more.",33:"Flies and wasps change direction all the time.",34:"A ball dropped from higher up bounces higher.",35:"Hibernating animals rest through the winter.",36:"The plant uses the stored food and water to live and grow again.",37:"More mosquitoes bite the caribou and cause them stress.",38:"In winter it is cold and there is little food.",39:"Beavers are organisms. Rain is not alive.",40:"The deer needs food, water and shelter.",41:"Dung can hold bits of the food that the animal ate.",42:"Mud at the bottom of a lake can cover things quickly.",43:"Fish live in water, so water was there long ago.",44:"A footprint is a sign of an animal, not a part of its body.",45:"The ice stopped the soft parts from decaying.",46:"Mud near a river can cover the plant quickly.",
+63:"The swing goes 2 more times every 5 seconds. In 60 seconds there are 12 groups of 5, and 12 × 2 = 24.",64:"Divide the distance by the time: 10 ÷ 2, 30 ÷ 10 and 18 ÷ 3.",65:"Fish dies → mud covers it → mold → cast → the land changes.",66:"Colder → leaves change color → leaves fall → leaves grow back."};
+
+// ---------- Turn the data into slides ----------
+const PARTS=[["A","True or False",1,24,"#2b62d1"],["B","Multiple Choice",25,46,"#1b7a43"],["C","Match",47,52,"#0d7472"],["D","Fill in the Blank",53,62,"#bd4a0b"],["E","Use the Pattern",63,64,"#762bb8"],["F","Put It in Order",65,66,"#0d7472"]];
+const Q={};let n=0;
+TF.forEach(([s,v])=>Q[++n]={k:"tf",s,o:["True","False"],a:v?0:1});
+MC.forEach(m=>Q[++n]={k:"mc",s:m[0],o:m.slice(1,4),a:"abc".indexOf(m[4])});
+MATCH.forEach(([w,l])=>Q[++n]={k:"match",s:w,o:MEAN,a:"abcdef".indexOf(l)});
+FILL.forEach(([s,w])=>Q[++n]={k:"fill",s,o:BANK,a:BANK.indexOf(w)});
+Q[63]={k:"num",s:"A swing goes back and forth 2 times every 5 seconds. How many times will it go back and forth?",rows:[["10 seconds","4"],["15 seconds","6"],["20 seconds","8"],["60 seconds (1 minute)","24"]],unit:"times"};
+Q[64]={k:"num",s:"Complete the speed table. Speed = Distance ÷ Time",rows:[["Ball A: 10 m in 2 s","5"],["Ball B: 30 m in 10 s","3"],["Car: 18 m in 3 s","6"]],unit:"m/s"};
+[65,66].forEach(k=>Q[k]={k:"order",s:ORDER[k][0].replace("Number the steps from 1 to 5 to show","Show").replace("Number the steps from 1 to 4 to show","Show"),rows:ORDER[k][1]});
+const HOW={tf:"Is this true or false?",mc:"Choose the correct answer.",match:"What does this word mean?",fill:"Choose the missing word.",num:"Write the numbers, then press Check.",order:"Tap the steps in order. What happens first?"};
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),ALL=range(1,66);
+const partOf=k=>PARTS.find(p=>k>=p[2]&&k<=p[3]);
+const answer=k=>{const q=Q[k];return q.o?q.o[q.a]:q.rows.map(r=>q.k==="num"?`${r[0]} = ${r[1]}`:null).filter(Boolean).join(", ")||[...q.rows].sort((a,b)=>a[1]-b[1]).map(r=>r[0]).join(" → ")};
+
+// ---------- State ----------
+const $=id=>document.getElementById(id),STORE="science-slides-term1";
+let S={list:ALL,i:-1,r:{},name:""};              // i=-1 start slide, r[k]={ok,...}
+try{const o=JSON.parse(localStorage.getItem(STORE));if(o&&o.r&&Array.isArray(o.list)&&o.list.length)S=o}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}};
+const correct=()=>S.list.filter(k=>S.r[k]&&S.r[k].ok).length;
+const finished=k=>S.r[k]&&S.r[k].done;
+const clean=v=>{v=String(v||"").trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));return /^\d/.test(v)?String(parseFloat(v)):""};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ---------- Draw ----------
+function draw(move){
+  const s=$("slide"),k=S.list[S.i];
+  if(move){s.classList.remove("go");void s.offsetWidth;s.classList.add("go");s.parentNode.scrollTop=0}
+  $("bot").hidden=S.i<0||S.i>=S.list.length;
+  $("bot").className="bot";$("fb").innerHTML="";
+  document.documentElement.style.setProperty("--c",k?partOf(k)[4]:"#1a237e");
+  $("score").textContent=S.i<0?"":`Correct: ${correct()}`;
+  $("fill").style.width=100*Math.max(0,Math.min(S.i+(k&&finished(k)?1:0),S.list.length))/S.list.length+"%";
+  if(S.i<0)return start(s);
+  if(!k)return end(s);
+  const q=Q[k],r=S.r[k]||{},d=r.done,p=partOf(k);
+  $("where").textContent=`${p[0]}. ${p[1]} · ${S.i+1} of ${S.list.length}`;
+  let h=q.s;
+  if(q.k==="fill")h=q.s.replace(/_([.,]?)/,(_,c)=>`<span style="white-space:nowrap"><span class="blank">${d?q.o[q.a]:"&nbsp;"}</span>${c}</span>`);
+  let body="";
+  if(q.o)body=`<div class="opts ${q.k==="tf"?"two":q.k==="fill"?"words":""}">${q.o.map((o,i)=>{
+    const g=d&&i===q.a,b=d&&!r.ok&&i===r.pick;
+    return `<button class="o ${g?"good":b?"bad":""}" data-o="${i}" ${d?"disabled":""}>${q.k==="mc"||q.k==="match"?`<b>${"abcdef"[i]})</b><span>${o}</span>`:o}${g?"<em>✓</em>":b?"<em>✗</em>":""}</button>`}).join("")}</div>`;
+  if(q.k==="num")body=`<form class="lines" id="nums">${q.rows.map((w,i)=>{
+    const v=r.v?r.v[i]:"",g=d&&clean(v)===w[1];
+    return `<label class="${d?g?"good":"bad":""}"><span>${w[0]}</span><input class="num" inputmode="numeric" autocomplete="off" maxlength="8" value="${esc(v)}" ${d?"disabled":""}><span>${q.unit}</span>${d&&!g?`<span class="fix">→ ${w[1]}</span>`:""}</label>`}).join("")}${d?"":`<button class="btn">Check</button>`}</form>`;
+  if(q.k==="order"){const at=r.at||0;
+    body=`<div class="opts">${q.rows.map((w,i)=>{const g=w[1]<=at;return `<button class="o ${g?"good":""}" data-s="${w[1]}" ${g?"disabled":""}><b class="step">${g?w[1]:""}</b><span>${w[0]}</span></button>`}).join("")}</div>`}
+  s.innerHTML=`<h2>${k}. ${h}</h2><p class="how">${HOW[q.k]}</p>${body}`;
+  $("next").textContent=d?(S.i===S.list.length-1?"See my score":"Next"):"Skip";
+  $("next").className=d?"btn":"btn alt";
+  if(d)tell(r.ok,r.ok?"Correct!":q.k==="order"?"Now it is in order.":"Not quite.",(!r.ok&&q.o?`The answer is <b>${q.o[q.a]}</b>. `:"")+(WHY[k]||""));
+}
+function tell(ok,head,text){$("bot").className="bot "+(ok?"ok":"no");$("fb").innerHTML=`<strong>${ok?"✓":"✗"} ${head}</strong> ${text}`}
+function start(s){
+  $("where").textContent="Science · Class 3";
+  const going=Object.keys(S.r).length>0;
+  s.innerHTML=`<h1>Final Revision for Final Exam – Term 1</h1><label><b>What is your name?</b><input id="name" autocomplete="off" value="${esc(S.name||"")}"></label>
+  <div class="start"><button class="btn" data-go="all">Start all 66 questions</button>${going?`<button class="btn alt" data-go="on">Keep going</button>`:""}</div>
+  <b>Or choose one part</b><div class="parts">${PARTS.map(p=>`<button style="--c:${p[4]}" data-go="${p[0]}">${p[0]}. ${p[1]}<small>${p[3]-p[2]+1} questions</small></button>`).join("")}</div>`;
+}
+function end(s){
+  const c=correct(),t=S.list.length,m=S.list.filter(k=>!(S.r[k]&&S.r[k].ok)),nm=esc((S.name||"").trim());
+  $("where").textContent="Finished";
+  s.innerHTML=`<h1>${m.length?"Good work":"All correct! Great job"}${nm?", "+nm:""}!</h1><div class="big">${c} / ${t}</div>
+  <div class="start">${m.length?`<button class="btn" data-go="miss">Practice the ${m.length} I missed</button>`:""}<button class="btn alt" data-go="home">Back to the start</button></div>
+  ${m.length?`<b>Look at these again</b><ul class="miss">${m.map(k=>`<li>${k}. ${Q[k].s.replace("_","_____")}<br><b>${answer(k)}</b></li>`).join("")}</ul>`:""}`;
+}
+
+// ---------- Answering ----------
+function finish(k,r){S.r[k]=Object.assign(r,{done:1});save();draw();$("next").focus({preventScroll:true})}
+function begin(list){S.list=list;S.i=0;S.r={};save();draw(1)}
+$("slide").addEventListener("input",e=>{if(e.target.id==="name"){S.name=e.target.value;save()}});
+$("slide").addEventListener("submit",e=>{e.preventDefault();
+  const k=S.list[S.i],v=[...document.querySelectorAll(".num")].map(x=>x.value),gap=v.findIndex(x=>!clean(x));
+  if(gap>=0){$("fb").textContent="Write a number in every box first.";document.querySelectorAll(".num")[gap].focus();return}
+  finish(k,{v,ok:v.every((x,i)=>clean(x)===Q[k].rows[i][1])})});
+$("slide").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const g=b.dataset.go,k=S.list[S.i];
+  if(g==="all")return begin(ALL);
+  if(g==="on"){const j=S.list.findIndex(x=>!finished(x));S.i=j<0?S.list.length:j;save();return draw(1)}
+  if(g==="home"){S.i=-1;save();return draw(1)}
+  if(g==="miss")return begin(S.list.filter(x=>!(S.r[x]&&S.r[x].ok)));
+  if(g){const p=PARTS.find(x=>x[0]===g);return begin(range(p[2],p[3]))}
+  if(b.dataset.o!==undefined){const i=+b.dataset.o;return finish(k,{pick:i,ok:i===Q[k].a})}
+  if(b.dataset.s){const r=S.r[k]||(S.r[k]={at:0,slip:0}),x=+b.dataset.s;
+    if(x===r.at+1){r.at=x;if(x===Q[k].rows.length)return finish(k,Object.assign(r,{ok:!r.slip}));
+      save();draw();tell(true,"Correct!","What happens next?")}
+    else{r.slip=1;save();draw();document.querySelector(`[data-s="${x}"]`).classList.add("bad");tell(false,"Not yet.",r.at?`Something else happens after step ${r.at}. Try again.`:"Something else happens first. Try again.")}}
+});
+$("next").onclick=()=>{S.i++;save();draw(1)};
+$("back").onclick=()=>{S.i--;save();draw(1)};
+draw();
+</script>
+</body>
+</html>
